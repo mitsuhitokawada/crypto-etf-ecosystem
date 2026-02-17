@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗号資産ETF エコシステム & 業務フロー</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --red:     #c8102e;
+  --red-d:   #a50d26;
+  --black:   #1a1a1a;
+  --gray-90: #2d2d2d;
+  --gray-60: #666;
+  --gray-30: #b0b0b0;
+  --gray-10: #f0f0f0;
+  --gray-05: #f7f7f7;
+  --white:   #fff;
+  --border:  #d8d8d8;
+  --shadow:  0 2px 12px rgba(0,0,0,.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  background: var(--gray-05);
+  color: var(--black);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+/* ── ヘッダー ── */
+.site-header {
+  background: var(--red);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: stretch;
+  height: 52px;
+}
+.header-logo {
+  display: flex; align-items: center;
+  padding: 0 28px 0 24px;
+  border-right: 1px solid rgba(255,255,255,.2);
+  gap: 10px;
+}
+.logo-text {
+  font-size: 15px; font-weight: 800;
+  color: var(--white); letter-spacing: 2px;
+}
+.logo-sub {
+  font-size: 9px; color: rgba(255,255,255,.6);
+  letter-spacing: 1px; margin-top: 1px;
+  text-transform: uppercase;
+}
+.header-nav {
+  display: flex; align-items: stretch; flex: 1;
+  padding: 0 24px;
+}
+.header-nav a {
+  display: flex; align-items: center;
+  padding: 0 18px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,.85);
+  border-bottom: 3px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.header-nav a:hover,
+.header-nav a.active {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+/* ── ヒーロー ── */
+.hero {
+  background: #0d1117;
+  position: relative; overflow: hidden;
+  min-height: 320px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0d1117 0%, #1a2235 50%, #0d1117 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,16,46,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-inner {
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: flex; align-items: center;
+  padding: 56px 24px; gap: 56px;
+  position: relative; z-index: 1;
+}
+.hero-text { flex: 1; }
+.hero-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--red); text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+.hero-title {
+  font-size: 30px; font-weight: 300;
+  color: var(--white); line-height: 1.3;
+  margin-bottom: 8px;
+}
+.hero-title strong { font-weight: 800; }
+.hero-subtitle { font-size: 14px; color: rgba(255,255,255,.45); margin-bottom: 24px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.hero-tag {
+  font-size: 11px; padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.55); border-radius: 2px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--red); color: var(--white);
+  padding: 11px 24px; font-size: 13px; font-weight: 600;
+  border-radius: 2px; transition: background .15s;
+}
+.hero-cta:hover { background: var(--red-d); }
+.hero-stats {
+  flex: 0 0 300px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.h-stat {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 18px 16px;
+}
+.h-stat-label { font-size: 10px; color: rgba(255,255,255,.35); margin-bottom: 5px; letter-spacing: .5px; }
+.h-stat-val { font-size: 20px; font-weight: 700; color: var(--white); }
+.h-stat-val.red { color: var(--red); }
+.h-stat-sub { font-size: 10px; color: rgba(255,255,255,.3); margin-top: 2px; }
+
+/* ── セクション共通 ── */
+.section { padding: 52px 0; }
+.section.white { background: var(--white); }
+.section.gray  { background: var(--gray-05); }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.sec-head { margin-bottom: 32px; }
+.sec-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--red); text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-eyebrow::before { content: ''; width: 14px; height: 2px; background: var(--red); }
+.sec-title {
+  font-size: 21px; font-weight: 300; color: var(--black);
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.sec-title::after {
+  content: ''; position: absolute;
+  bottom: -1px; left: 0; width: 36px; height: 2px; background: var(--red);
+}
+.sec-title strong { font-weight: 700; }
+.sec-desc { margin-top: 12px; font-size: 13px; color: var(--gray-60); line-height: 1.8; max-width: 640px; }
+
+/* ── ページ切替 ── */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* ── エコシステムパネル ── */
+.eco-panel {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 2px; overflow: hidden; box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.eco-panel-head {
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; background: var(--white);
+}
+.eco-panel-title { font-size: 13px; font-weight: 700; }
+.legend-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--gray-60); }
+.leg-item { display: flex; align-items: center; gap: 6px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.eco-body { padding: 20px; overflow-x: auto; background: #fafafa; }
+
+/* ── メカニズムカード ── */
+.mech-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px; margin-bottom: 40px;
+}
+.mech-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-top: 3px solid var(--red); padding: 18px;
+  transition: box-shadow .15s, transform .15s;
+}
+.mech-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); transform: translateY(-2px); }
+.mech-icon {
+  width: 34px; height: 34px; background: rgba(200,16,46,.08);
+  border-radius: 2px; display: flex; align-items: center;
+  justify-content: center; font-size: 17px; margin-bottom: 12px;
+}
+.mech-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--red); text-transform: uppercase; margin-bottom: 5px; }
+.mech-title { font-size: 13px; font-weight: 700; color: var(--black); margin-bottom: 7px; }
+.mech-body { font-size: 11px; color: var(--gray-60); line-height: 1.7; }
+
+/* ── IBITケース ── */
+.case-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; border: 1px solid var(--border);
+  background: var(--border); margin-bottom: 24px;
+}
+.case-cell {
+  background: var(--white); padding: 18px 20px; position: relative;
+}
+.case-cell-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--gray-60); text-transform: uppercase; margin-bottom: 5px; }
+.case-cell-name { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
+.case-cell-detail { font-size: 11px; color: var(--gray-60); line-height: 1.7; }
+
+/* ── Creation ステップ ── */
+.steps-row {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0; margin-bottom: 40px;
+}
+.step-item {
+  background: var(--white); border: 1px solid var(--border);
+  border-left: none; padding: 20px 16px; position: relative;
+}
+.step-item:first-child { border-left: 1px solid var(--border); }
+.step-num { font-size: 26px; font-weight: 800; color: rgba(200,16,46,.12); margin-bottom: 8px; line-height: 1; }
+.step-timing { font-size: 10px; font-weight: 700; color: var(--red); margin-bottom: 6px; letter-spacing: .5px; }
+.step-title { font-size: 12px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
+.step-body { font-size: 11px; color: var(--gray-60); line-height: 1.6; }
+.step-item::after {
+  content: '›'; position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%); font-size: 20px; color: var(--red);
+  z-index: 1; background: var(--white); padding: 2px; line-height: 1;
+}
+.step-item:last-child::after { display: none; }
+
+/* ── タイムライン ── */
+.tl-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tl-filter-btn {
+  padding: 6px 14px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); color: var(--gray-60);
+  border-radius: 2px; transition: all .15s;
+}
+.tl-filter-btn:hover { border-color: var(--red); color: var(--red); }
+.tl-filter-btn.active { background: var(--red); border-color: var(--red); color: var(--white); font-weight: 700; }
+
+.tl-wrap { overflow-x: auto; margin-bottom: 32px; }
+.tl-table {
+  width: 100%; border-collapse: collapse; min-width: 900px;
+  background: var(--white); border: 1px solid var(--border);
+}
+.tl-table th {
+  background: var(--black); color: var(--white);
+  padding: 10px 12px; font-size: 11px; font-weight: 600;
+  text-align: center; letter-spacing: .5px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  white-space: nowrap;
+}
+.tl-table th:first-child { text-align: left; width: 130px; }
+.tl-table th.tplus { background: var(--red); }
+.tl-table td {
+  padding: 8px 10px; font-size: 11px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.tl-table td:first-child {
+  font-weight: 700; font-size: 12px;
+  border-left: 3px solid; background: var(--gray-05); white-space: nowrap;
+}
+.tl-table tr:last-child td { border-bottom: none; }
+.tl-table td.tplus-col { background: rgba(200,16,46,.03); }
+.task-pill {
+  display: block; padding: 4px 8px; border-radius: 2px;
+  font-size: 10px; line-height: 1.5; margin-bottom: 3px;
+  border-left: 2px solid;
+}
+
+/* ── T+1カード ── */
+.t1-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.t1-card { background: var(--white); border: 1px solid var(--border); transition: box-shadow .15s; }
+.t1-card:hover { box-shadow: var(--shadow); }
+.t1-card-head {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 3px solid;
+}
+.t1-card-name { font-size: 13px; font-weight: 700; }
+.t1-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 2px; }
+.t1-task-row {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 9px 16px; border-bottom: 1px solid var(--gray-10);
+  font-size: 12px;
+}
+.t1-task-row:last-child { border-bottom: none; }
+.t1-time { font-size: 10px; font-weight: 700; color: var(--red); white-space: nowrap; min-width: 56px; }
+.t1-task-text { color: var(--gray-60); line-height: 1.5; }
+
+/* ── 関係者カード ── */
+.entity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.entity-card { background: var(--white); border: 1px solid var(--border); transition: box-shadow .15s; }
+.entity-card:hover { box-shadow: var(--shadow); }
+.ec-head { padding: 16px 20px 14px; border-bottom: 1px solid var(--border); border-top: 3px solid; }
+.ec-name { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 2px; }
+.ec-eng { font-size: 11px; color: var(--gray-60); }
+.ec-body { padding: 14px 20px; }
+.ec-resp-title { font-size: 10px; font-weight: 700; letter-spacing: .8px; color: var(--gray-60); text-transform: uppercase; margin-bottom: 8px; }
+.ec-resp-list li {
+  display: flex; gap: 8px; font-size: 12px;
+  padding: 5px 0; border-bottom: 1px solid var(--gray-10); color: var(--gray-90);
+}
+.ec-resp-list li:last-child { border-bottom: none; }
+.ec-resp-list li::before { content: '›'; color: var(--red); font-size: 12px; flex-shrink: 0; }
+.ec-footer {
+  padding: 11px 20px; background: var(--gray-05);
+  border-top: 1px solid var(--border); font-size: 11px; color: var(--gray-60);
+  line-height: 1.6;
+}
+.ec-footer strong { color: var(--black); }
+
+/* ── フッター ── */
+.site-footer { background: var(--black); padding: 40px 0 24px; }
+.footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 28px; margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  flex-wrap: wrap; gap: 28px;
+}
+.footer-brand {
+  font-size: 11px; color: rgba(255,255,255,.35);
+  line-height: 1.7; max-width: 300px;
+}
+.footer-brand strong { font-size: 16px; color: rgba(255,255,255,.8); display: block; margin-bottom: 8px; letter-spacing: 1px; }
+.footer-links { display: flex; gap: 40px; flex-wrap: wrap; }
+.footer-col h4 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+.footer-col li { margin-bottom: 7px; }
+.footer-col li a { font-size: 12px; color: rgba(255,255,255,.55); transition: color .15s; }
+.footer-col li a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,.25); }
+.footer-disc { font-size: 10px; color: rgba(255,255,255,.2); max-width: 600px; line-height: 1.6; }
+
+/* Tooltip */
+#tip {
+  position: fixed; background: #1a1a1a; color: #f0f0f0;
+  padding: 12px 16px; border-radius: 2px; font-size: 12px;
+  pointer-events: none; opacity: 0; transition: opacity .15s;
+  z-index: 500; max-width: 280px; line-height: 1.7;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+#tip-title {
+  font-weight: 700; font-size: 13px; margin-bottom: 6px;
+  color: #fff; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 6px;
+}
+#tip-body { color: rgba(255,255,255,.65); }
+
+@media (max-width: 900px) {
+  .hero-inner { flex-direction: column; gap: 28px; }
+  .hero-stats { flex: none; width: 100%; }
+  .header-nav a { padding: 0 10px; font-size: 11px; }
+  .case-grid { grid-template-columns: 1fr; }
+  .steps-row { grid-template-columns: repeat(2, 1fr); }
+  .step-item::after { display: none; }
+  .step-item { border-left: 1px solid var(--border); }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: 22px; }
+  .container { padding: 0 14px; }
+  .section { padding: 36px 0; }
+  .header-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <div>
+        <div class="logo-text">CRYPTO ETF</div>
+        <div class="logo-sub">Ecosystem Report</div>
+      </div>
+    </div>
+    <nav class="header-nav" id="mainNav">
+      <a href="#" class="active">エコシステム図</a>
+      <a href="#">業務フロー（T+1）</a>
+      <a href="#">関係者詳細</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">調査レポート 2025</div>
+      <h1 class="hero-title">暗号資産ETF<br><strong>エコシステム & 業務フロー</strong></h1>
+      <p class="hero-subtitle">関係者の役割・業務フロー・T+1決済プロセスの完全解説</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Bitcoin ETF</span>
+        <span class="hero-tag">Creation / Redemption</span>
+        <span class="hero-tag">T+1 決済</span>
+        <span class="hero-tag">NAV算出</span>
+        <span class="hero-tag">カストディ</span>
+      </div>
+      <a href="#main" class="hero-cta">詳細を見る ›</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-label">総AUM (BTC ETF)</div>
+        <div class="h-stat-val red">$115B+</div>
+        <div class="h-stat-sub">2025年初時点</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-label">発行会社数</div>
+        <div class="h-stat-val">11社</div>
+        <div class="h-stat-sub">米国承認ETF</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-label">Creation Unit</div>
+        <div class="h-stat-val">50,000株</div>
+        <div class="h-stat-sub">最小創設単位</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-label">決済サイクル</div>
+        <div class="h-stat-val red">T+1</div>
+        <div class="h-stat-sub">2024年5月より</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="main">
+
+<!-- ══ PAGE 1: エコシステム図 ══ -->
+<div id="page-eco" class="page-section active">
+<section class="section white">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-eyebrow">Ecosystem Overview</div>
+    <h2 class="sec-title">暗号資産ETF <strong>エコシステム図</strong></h2>
+    <p class="sec-desc">ETFの創設・償還（一次市場）から二次市場での取引まで、各関係者の役割とフローを可視化。各ノードにカーソルを合わせると詳細が表示されます。</p>
+  </div>
+
+  <div class="eco-panel">
+    <div class="eco-panel-head">
+      <span class="eco-panel-title">ETFエコシステム — 関係者間フロー図</span>
+      <div class="legend-row">
+        <div class="leg-item"><div class="leg-dot" style="background:#26a69a"></div>現金フロー</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#e67e22"></div>暗号資産移転</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#2962ff"></div>ETFシェア</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#c8102e"></div>二次市場</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#aaa"></div>監督・報告</div>
+      </div>
+    </div>
+    <div class="eco-body">
+      <svg viewBox="0 0 1100 760" style="min-width:860px;display:block;margin:0 auto;width:100%;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m-green"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#26a69a"/></marker>
+          <marker id="m-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e67e22"/></marker>
+          <marker id="m-blue"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2962ff"/></marker>
+          <marker id="m-red"    markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c8102e"/></marker>
+          <marker id="m-dim"    markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#999"/></marker>
+          <marker id="m-yellow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f39c12"/></marker>
+          <marker id="m-cyan"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#00897b"/></marker>
+        </defs>
+
+        <!-- Zone 1: 一次市場 -->
+        <rect x="8" y="8" width="1084" height="488" rx="3" fill="#f9f9f9" stroke="#d8d8d8"/>
+        <text x="550" y="27" text-anchor="middle" font-size="10" fill="#bbb" font-family="sans-serif" font-weight="700" letter-spacing="2">PRIMARY MARKET — ETF 創設・償還メカニズム</text>
+
+        <!-- Zone 2: 二次市場 -->
+        <rect x="8" y="508" width="1084" height="244" rx="3" fill="#f9f9f9" stroke="#d8d8d8"/>
+        <text x="550" y="528" text-anchor="middle" font-size="10" fill="#bbb" font-family="sans-serif" font-weight="700" letter-spacing="2">SECONDARY MARKET — 取引所 / 市場売買</text>
+
+        <!-- 機関投資家 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'機関投資家','年金基金・ヘッジファンド・銀行・保険会社。\n主にAP経由または二次市場でETFへ投資。大口はCreation Unit経由でAPに申請。')" onmouseleave="hideTip()">
+          <rect x="22" y="48" width="136" height="60" rx="2" fill="#fff" stroke="#c8102e" stroke-width="1.5"/>
+          <rect x="22" y="48" width="4" height="60" rx="2" fill="#c8102e"/>
+          <text x="88" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">機関投資家</text>
+          <text x="88" y="87" font-family="sans-serif" font-size="9" fill="#666" text-anchor="middle">Pension / HF / Bank</text>
+          <text x="88" y="100" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">大口Creation注文</text>
+        </g>
+
+        <!-- 個人投資家 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'個人投資家','証券口座（ブローカー）を通じて二次市場でETFを売買。\nCreation Unitへの直接アクセスは不可。')" onmouseleave="hideTip()">
+          <rect x="22" y="168" width="136" height="60" rx="2" fill="#fff" stroke="#2962ff" stroke-width="1.5"/>
+          <rect x="22" y="168" width="4" height="60" rx="2" fill="#2962ff"/>
+          <text x="88" y="192" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">個人投資家</text>
+          <text x="88" y="207" font-family="sans-serif" font-size="9" fill="#666" text-anchor="middle">Retail / RIA</text>
+          <text x="88" y="220" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">二次市場での売買</text>
+        </g>
+
+        <!-- 証券会社 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'証券会社（ブローカー）','投資家の注文を受け付け、取引所へ発注。\n顧客口座の管理・決済代行を担当。\n例: Schwab, Merrill Lynch, Fidelity Brokerage')" onmouseleave="hideTip()">
+          <rect x="22" y="300" width="136" height="72" rx="2" fill="#fff" stroke="#5c6bc0" stroke-width="1.5"/>
+          <rect x="22" y="300" width="4" height="72" rx="2" fill="#5c6bc0"/>
+          <text x="88" y="322" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">証券会社</text>
+          <text x="88" y="336" font-family="sans-serif" font-size="10" fill="#5c6bc0" text-anchor="middle">ブローカー</text>
+          <text x="88" y="352" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Schwab / Merrill</text>
+          <text x="88" y="364" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">注文執行・口座管理</text>
+        </g>
+
+        <!-- マーケットメーカー -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'マーケットメーカー (MM)','取引所でETFのBid/Askスプレッドを提示し流動性を供給。\nNAV乖離を監視しアービトラージを実行。\n例: Citadel Securities, Virtu Financial, Jane Street')" onmouseleave="hideTip()">
+          <rect x="214" y="130" width="148" height="72" rx="2" fill="#fff" stroke="#00897b" stroke-width="1.5"/>
+          <rect x="214" y="130" width="4" height="72" rx="2" fill="#00897b"/>
+          <text x="290" y="152" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">マーケットメーカー</text>
+          <text x="290" y="166" font-family="sans-serif" font-size="10" fill="#00897b" text-anchor="middle">(MM)</text>
+          <text x="290" y="182" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Citadel · Virtu · Jane St.</text>
+          <text x="290" y="194" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">流動性供給・NAV乖離管理</text>
+        </g>
+
+        <!-- AP -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'認定参加者 (AP)','ETF発行会社と直接契約。Creation Unit（50,000株）単位でETFを創設・償還できる唯一の参加者。\n例: Goldman Sachs, JPMorgan, BofA, Jane Street')" onmouseleave="hideTip()">
+          <rect x="414" y="128" width="152" height="84" rx="2" fill="#fff" stroke="#f39c12" stroke-width="1.8"/>
+          <rect x="414" y="128" width="4" height="84" rx="2" fill="#f39c12"/>
+          <text x="492" y="150" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">認定参加者 (AP)</text>
+          <text x="492" y="164" font-family="sans-serif" font-size="9" fill="#f39c12" text-anchor="middle">Authorized Participant</text>
+          <text x="492" y="180" font-family="sans-serif" font-size="9" fill="#666" text-anchor="middle">Creation / Redemption</text>
+          <text x="492" y="194" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Goldman · JPMorgan · BofA</text>
+          <text x="492" y="205" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Jane Street · Virtu</text>
+        </g>
+
+        <!-- ETF発行会社 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'ETF発行会社（運用会社）','ETFスポンサーとして信託を設立・運営。APとCreation/Redemptionを実行。NAV確定・SEC報告が主な責務。\n例: BlackRock(IBIT), Fidelity(FBTC), Grayscale(GBTC)')" onmouseleave="hideTip()">
+          <rect x="626" y="40" width="182" height="296" rx="2" fill="#fff" stroke="#e67e22" stroke-width="1.8"/>
+          <rect x="626" y="40" width="4" height="296" rx="2" fill="#e67e22"/>
+          <text x="717" y="62" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">ETF 発行会社</text>
+          <text x="717" y="76" font-family="sans-serif" font-size="9" fill="#e67e22" text-anchor="middle">運用会社（スポンサー）</text>
+          <rect x="636" y="86" width="162" height="48" rx="2" fill="#f7f7f7" stroke="#2962ff" stroke-opacity=".5"/>
+          <text x="717" y="104" font-family="sans-serif" font-size="11" font-weight="700" fill="#2962ff" text-anchor="middle">BlackRock — IBIT</text>
+          <text x="717" y="118" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">AUM $60B+ · Coinbase Custody</text>
+          <text x="717" y="130" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Trustee: BNY Mellon</text>
+          <rect x="636" y="142" width="162" height="48" rx="2" fill="#f7f7f7" stroke="#26a69a" stroke-opacity=".6"/>
+          <text x="717" y="160" font-family="sans-serif" font-size="11" font-weight="700" fill="#26a69a" text-anchor="middle">Fidelity — FBTC/FETH</text>
+          <text x="717" y="174" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">AUM $21B · 自社Custodyモデル</text>
+          <text x="717" y="186" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Trustee: State Street</text>
+          <rect x="636" y="198" width="162" height="48" rx="2" fill="#f7f7f7" stroke="#e74c3c" stroke-opacity=".5"/>
+          <text x="717" y="216" font-family="sans-serif" font-size="11" font-weight="700" fill="#e74c3c" text-anchor="middle">Grayscale — GBTC</text>
+          <text x="717" y="230" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">AUM $23B · Coinbase Custody</text>
+          <text x="717" y="242" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">流出傾向・手数料1.5%</text>
+          <rect x="636" y="254" width="162" height="48" rx="2" fill="#f7f7f7" stroke="#e67e22" stroke-opacity=".5"/>
+          <text x="717" y="272" font-family="sans-serif" font-size="11" font-weight="700" fill="#e67e22" text-anchor="middle">ARK · Bitwise · VanEck 他</text>
+          <text x="717" y="286" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">ARKB / BITB / HODL 他</text>
+          <text x="717" y="298" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">各社 Coinbase Custody</text>
+          <text x="717" y="326" font-family="sans-serif" font-size="9" fill="#bbb" text-anchor="middle">Creation Unit: 50,000株 · T+1決済</text>
+        </g>
+
+        <!-- カストディアン -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'暗号資産カストディアン','ETFが保有するBTC/ETHをコールドウォレット（オフライン）で保管。\n発行会社の指示でのみ出金可能。\n例: Coinbase Custody（主要）, BitGo, Anchorage, Gemini')" onmouseleave="hideTip()">
+          <rect x="866" y="128" width="164" height="84" rx="2" fill="#fff" stroke="#26a69a" stroke-width="1.5"/>
+          <rect x="866" y="128" width="4" height="84" rx="2" fill="#26a69a"/>
+          <text x="950" y="150" font-family="sans-serif" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">暗号資産カストディアン</text>
+          <text x="950" y="164" font-family="sans-serif" font-size="9" fill="#26a69a" text-anchor="middle">Crypto Custody</text>
+          <text x="950" y="180" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Coinbase Custody（主要）</text>
+          <text x="950" y="193" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">BitGo · Anchorage · Gemini</text>
+          <text x="950" y="205" font-family="sans-serif" font-size="9" fill="#26a69a" text-anchor="middle">コールドウォレット保管</text>
+        </g>
+
+        <!-- 信託銀行 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'信託銀行（トラスティ）','ETFの法的受託者として信託財産を管理。\n投資家の利益を保護する独立した監督機能。\n例: BNY Mellon（IBITなど）, State Street')" onmouseleave="hideTip()">
+          <rect x="866" y="268" width="164" height="72" rx="2" fill="#fff" stroke="#9c27b0" stroke-width="1.5"/>
+          <rect x="866" y="268" width="4" height="72" rx="2" fill="#9c27b0"/>
+          <text x="950" y="290" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">信託銀行（トラスティ）</text>
+          <text x="950" y="304" font-family="sans-serif" font-size="9" fill="#9c27b0" text-anchor="middle">Trustee</text>
+          <text x="950" y="320" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">BNY Mellon · State Street</text>
+          <text x="950" y="333" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">信託財産管理・法的受託者</text>
+        </g>
+
+        <!-- DTCC -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'DTCC / DTC / NSCC','米国ETFシェアの決済・清算インフラ。\nDTCがBook-Entry保管振替、NSCCがネッティング・清算を担当。\nT+1サイクルで決済完了。')" onmouseleave="hideTip()">
+          <rect x="414" y="378" width="152" height="60" rx="2" fill="#fff" stroke="#00bcd4" stroke-width="1.2" stroke-dasharray="5,3"/>
+          <rect x="414" y="378" width="4" height="60" rx="2" fill="#00bcd4"/>
+          <text x="492" y="400" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">DTCC / DTC / NSCC</text>
+          <text x="492" y="414" font-family="sans-serif" font-size="9" fill="#00bcd4" text-anchor="middle">決済・清算機関</text>
+          <text x="492" y="428" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">ETFシェア決済 T+1</text>
+        </g>
+
+        <!-- 管理会社 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'ファンド管理会社','NAV日次算出・iNAV（15秒毎）配信・PCF作成・規制報告書作成を担当。\n例: State Street Global Services, BNY Mellon Fund Admin')" onmouseleave="hideTip()">
+          <rect x="626" y="380" width="182" height="60" rx="2" fill="#fff" stroke="#8e44ad" stroke-width="1.2" stroke-dasharray="5,3"/>
+          <rect x="626" y="380" width="4" height="60" rx="2" fill="#8e44ad"/>
+          <text x="717" y="402" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">ファンド管理会社</text>
+          <text x="717" y="416" font-family="sans-serif" font-size="9" fill="#8e44ad" text-anchor="middle">Administrator / 計算代理人</text>
+          <text x="717" y="430" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">NAV算出 · iNAV配信 · PCF作成</text>
+        </g>
+
+        <!-- 規制機関 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'規制機関','SECがETFの承認・監督（1940年投資会社法）。\nCFTCは先物規制、FinCENはAML/KYC管轄。\n発行会社は定期報告義務（N-CEN, 13F等）。')" onmouseleave="hideTip()">
+          <rect x="866" y="390" width="164" height="60" rx="2" fill="#fff" stroke="#999" stroke-width="1" stroke-dasharray="5,3"/>
+          <rect x="866" y="390" width="4" height="60" rx="2" fill="#999"/>
+          <text x="950" y="412" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">規制機関</text>
+          <text x="950" y="426" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">SEC · CFTC · FinCEN</text>
+          <text x="950" y="440" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">監督・認可・定期報告</text>
+        </g>
+
+        <!-- 暗号資産取引所 -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'暗号資産取引所（スポット/OTC）','Cash Createモデルで発行会社がBTCを購入する市場。\n例: Coinbase（スポット）, Cumberland OTC, Galaxy Digital OTC')" onmouseleave="hideTip()">
+          <rect x="214" y="378" width="148" height="60" rx="2" fill="#fff" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="5,3"/>
+          <rect x="214" y="378" width="4" height="60" rx="2" fill="#e67e22"/>
+          <text x="290" y="400" font-family="sans-serif" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">暗号資産取引所</text>
+          <text x="290" y="414" font-family="sans-serif" font-size="9" fill="#e67e22" text-anchor="middle">Spot / OTC Market</text>
+          <text x="290" y="428" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Coinbase · Cumberland OTC</text>
+        </g>
+
+        <!-- 証券取引所（二次市場） -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'証券取引所（二次市場）','投資家がETFシェアをリアルタイムで売買。\nNAV乖離をMMがアービトラージで修正。\n例: NYSE Arca（主要）, Nasdaq, Cboe BZX')" onmouseleave="hideTip()">
+          <rect x="380" y="556" width="200" height="72" rx="2" fill="#fff" stroke="#c8102e" stroke-width="1.5"/>
+          <rect x="380" y="556" width="4" height="72" rx="2" fill="#c8102e"/>
+          <text x="482" y="578" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">証券取引所</text>
+          <text x="482" y="592" font-family="sans-serif" font-size="9" fill="#c8102e" text-anchor="middle">Secondary Market</text>
+          <text x="482" y="608" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">NYSE Arca · Nasdaq · Cboe BZX</text>
+          <text x="482" y="620" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">ETF市場価格売買</text>
+        </g>
+
+        <!-- クリアリングブローカー -->
+        <g style="cursor:pointer" onmouseenter="showTip(event,'クリアリングブローカー','取引所約定後にDTCCとの間で決済を行う仲介者。\n例: Goldman Sachs Clearing, BofA Securities, Pershing')" onmouseleave="hideTip()">
+          <rect x="650" y="558" width="148" height="60" rx="2" fill="#fff" stroke="#5c6bc0" stroke-width="1.2"/>
+          <rect x="650" y="558" width="4" height="60" rx="2" fill="#5c6bc0"/>
+          <text x="726" y="580" font-family="sans-serif" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">クリアリングブローカー</text>
+          <text x="726" y="594" font-family="sans-serif" font-size="9" fill="#5c6bc0" text-anchor="middle">Clearing Broker</text>
+          <text x="726" y="608" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle">Goldman · Pershing</text>
+        </g>
+
+        <!-- ── 矢印 ── -->
+        <path d="M158 76 C290 76 350 166 414 176" stroke="#f39c12" stroke-width="1.8" fill="none" marker-end="url(#m-yellow)"/>
+        <text x="276" y="70" font-family="sans-serif" font-size="9" fill="#f39c12" text-anchor="middle">大口Creation注文</text>
+        <path d="M158 85 C188 85 202 152 214 163" stroke="#888" stroke-width="1.3" fill="none" stroke-dasharray="4,3" marker-end="url(#m-dim)"/>
+        <path d="M90 228 L90 300" stroke="#5c6bc0" stroke-width="1.4" fill="none" marker-end="url(#m-dim)"/>
+        <text x="104" y="267" font-family="sans-serif" font-size="9" fill="#5c6bc0">発注</text>
+        <path d="M90 372 C90 480 196 578 380 592" stroke="#5c6bc0" stroke-width="1.4" fill="none" marker-end="url(#m-dim)"/>
+        <path d="M362 164 L414 170" stroke="#00897b" stroke-width="1.5" fill="none" marker-end="url(#m-cyan)"/>
+        <text x="388" y="156" font-family="sans-serif" font-size="9" fill="#00897b" text-anchor="middle">ARB/Creation</text>
+        <path d="M288 200 C288 460 310 556 380 592" stroke="#c8102e" stroke-width="1.4" fill="none" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+        <text x="272" y="440" font-family="sans-serif" font-size="9" fill="#c8102e">Bid/Ask</text>
+        <path d="M566 170 L626 170" stroke="#26a69a" stroke-width="2" fill="none" marker-end="url(#m-green)"/>
+        <text x="596" y="162" font-family="sans-serif" font-size="9" fill="#26a69a" text-anchor="middle">現金/BTC</text>
+        <path d="M626 188 L566 188" stroke="#2962ff" stroke-width="2" fill="none" marker-end="url(#m-blue)"/>
+        <text x="596" y="202" font-family="sans-serif" font-size="9" fill="#2962ff" text-anchor="middle">ETFシェア発行</text>
+        <path d="M808 170 L866 170" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#m-orange)"/>
+        <text x="837" y="162" font-family="sans-serif" font-size="9" fill="#e67e22" text-anchor="middle">BTC預入</text>
+        <path d="M866 188 L808 188" stroke="#26a69a" stroke-width="1.4" fill="none" stroke-dasharray="4,3" marker-end="url(#m-green)"/>
+        <text x="837" y="203" font-family="sans-serif" font-size="9" fill="#26a69a" text-anchor="middle">保管確認</text>
+        <path d="M760 296 C840 296 866 300 866 304" stroke="#9c27b0" stroke-width="1.2" fill="none" stroke-dasharray="4,3" marker-end="url(#m-dim)"/>
+        <path d="M717 336 L717 380" stroke="#8e44ad" stroke-width="1.2" fill="none" stroke-dasharray="4,3" marker-end="url(#m-dim)"/>
+        <text x="730" y="362" font-family="sans-serif" font-size="9" fill="#8e44ad">NAV依頼</text>
+        <path d="M490 212 C490 340 490 368 490 378" stroke="#00bcd4" stroke-width="1.2" fill="none" stroke-dasharray="4,3" marker-end="url(#m-dim)"/>
+        <text x="504" y="350" font-family="sans-serif" font-size="9" fill="#00bcd4">T+1決済</text>
+        <path d="M670 336 C630 370 450 400 362 408" stroke="#e67e22" stroke-width="1.4" fill="none" stroke-dasharray="4,3" marker-end="url(#m-orange)"/>
+        <text x="510" y="398" font-family="sans-serif" font-size="9" fill="#e67e22" text-anchor="middle">BTC購入（Cash Create）</text>
+        <path d="M866 418 C820 420 800 370 808 268" stroke="#999" stroke-width="1" fill="none" stroke-dasharray="3,3" marker-end="url(#m-dim)"/>
+        <text x="862" y="338" font-family="sans-serif" font-size="9" fill="#bbb">監督</text>
+        <path d="M480 628 C380 698 118 678 88 588 C68 528 88 248 88 228" stroke="#c8102e" stroke-width="1.4" fill="none" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+        <text x="64" y="676" font-family="sans-serif" font-size="9" fill="#c8102e" text-anchor="middle">ETFシェア</text>
+        <text x="64" y="688" font-family="sans-serif" font-size="9" fill="#c8102e" text-anchor="middle">市場売買</text>
+        <path d="M650 588 C618 596 598 598 580 592" stroke="#5c6bc0" stroke-width="1.2" fill="none" marker-end="url(#m-dim)"/>
+
+        <!-- ARB注釈 -->
+        <rect x="200" y="466" width="360" height="36" rx="2" fill="#fff8f8" stroke="#c8102e" stroke-opacity=".3"/>
+        <text x="380" y="481" font-family="sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="700">アービトラージ機能（NAV乖離修正）</text>
+        <text x="380" y="494" font-family="sans-serif" font-size="9" fill="#666" text-anchor="middle">市場価格 &gt; NAV → AP Creation → 供給増 → 価格低下　|　市場価格 &lt; NAV → Redemption</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- キーメカニズム -->
+  <div class="sec-head" style="margin-top:48px">
+    <div class="sec-eyebrow">Key Mechanisms</div>
+    <h2 class="sec-title">主要 <strong>メカニズム</strong></h2>
+  </div>
+  <div class="mech-grid">
+    <div class="mech-card"><div class="mech-icon">💵</div><div class="mech-label">Cash Create</div><div class="mech-title">キャッシュ創設モデル</div><div class="mech-body">APが現金を拠出 → 発行会社がBTCを購入 → カストディアンへ移転。SECが米国ETFに要求する標準モデル。</div></div>
+    <div class="mech-card"><div class="mech-icon">₿</div><div class="mech-label">In-Kind</div><div class="mech-title">現物BTC創設モデル</div><div class="mech-body">APが直接BTCを拠出。税務効率が高い。米国では未承認、カナダ・欧州ETFで採用。将来的な移行が議論中。</div></div>
+    <div class="mech-card"><div class="mech-icon">📦</div><div class="mech-label">Creation Unit</div><div class="mech-title">50,000株 = 1CU</div><div class="mech-body">APが一度に創設・償還できる最小単位。IBIT 1CUはBTC約10枚相当（価格依存）。個人投資家は直接アクセス不可。</div></div>
+    <div class="mech-card"><div class="mech-icon">⚡</div><div class="mech-label">T+1 Settlement</div><div class="mech-title">翌営業日決済</div><div class="mech-body">2024年5月より米国株・ETFはT+1決済へ移行。DTCC/DTC経由でETFシェア受渡し。BTCオンチェーンは即時。</div></div>
+    <div class="mech-card"><div class="mech-icon">📊</div><div class="mech-label">NAV Calculation</div><div class="mech-title">日次 4:00 PM ET</div><div class="mech-body">CF Benchmarks等の参照価格（CME BRR）を用いて取引終了後にNAVを確定。翌日のCreation/Redemptionの基準となる。</div></div>
+    <div class="mech-card"><div class="mech-icon">🔄</div><div class="mech-label">Arbitrage</div><div class="mech-title">NAV乖離アービトラージ</div><div class="mech-body">市場価格がNAVを上回ればAPがCreationでシェア増→価格低下。下回ればRedemption。MMがリアルタイムで監視。</div></div>
+  </div>
+
+  <!-- IBITケーススタディ -->
+  <div class="sec-head">
+    <div class="sec-eyebrow">Case Study</div>
+    <h2 class="sec-title">BlackRock IBIT — <strong>実際の関係者構成</strong></h2>
+    <p class="sec-desc">米国最大の暗号資産ETF「iShares Bitcoin Trust (IBIT)」における各役割の実際の担い手。</p>
+  </div>
+  <div class="case-grid">
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#2962ff"></div><div class="case-cell-label">発行会社 / スポンサー</div><div class="case-cell-name">BlackRock</div><div class="case-cell-detail">iShares Bitcoin Trust ETF (IBIT)<br>運用報酬: 0.25%（当初0.12%優遇）<br>AUM: $60B+ · NYSE Arca上場</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#26a69a"></div><div class="case-cell-label">暗号資産カストディアン</div><div class="case-cell-name">Coinbase Custody Trust</div><div class="case-cell-detail">NY DFS認可の暗号資産信託会社<br>コールドウォレット（HSM+マルチシグ）<br>保険: Lloyd's of London等</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#9c27b0"></div><div class="case-cell-label">信託銀行（トラスティ）</div><div class="case-cell-name">BNY Mellon</div><div class="case-cell-detail">ETF信託の法的受託者<br>現金コンポーネント管理<br>世界最大の資産管理銀行</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#8e44ad"></div><div class="case-cell-label">ファンド管理会社</div><div class="case-cell-name">State Street + BlackRock</div><div class="case-cell-detail">NAV算出・日次開示<br>PCF作成・規制報告<br>iNAV（15秒毎）配信</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#f39c12"></div><div class="case-cell-label">AP（認定参加者）</div><div class="case-cell-name">Goldman · JPMorgan · Jane Street</div><div class="case-cell-detail">Creation Unit: 50,000株/回<br>Cash Createモデル（USD拠出）<br>大口機関向けアクセスのみ</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#00897b"></div><div class="case-cell-label">主要マーケットメーカー</div><div class="case-cell-name">Citadel · Virtu · IMC</div><div class="case-cell-detail">NYSE Arcaでの流動性供給<br>Bid/Ask: 通常0.01〜0.02%<br>日次出来高: $1〜3B規模</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#e67e22"></div><div class="case-cell-label">価格算出機関</div><div class="case-cell-name">CF Benchmarks</div><div class="case-cell-detail">CME CF Bitcoin Reference Rate<br>複数取引所の出来高加重平均<br>EU BMR準拠・4PM ET確定</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#607d8b"></div><div class="case-cell-label">監査法人</div><div class="case-cell-name">PricewaterhouseCoopers</div><div class="case-cell-detail">財務諸表監査・保管残高確認<br>Coinbase Custody実在性確認<br>SOC 2 Type II報告書評価</div></div>
+    <div class="case-cell"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#c8102e"></div><div class="case-cell-label">上場取引所</div><div class="case-cell-name">NYSE Arca</div><div class="case-cell-detail">ETFの主要上場先<br>SEC Rule 8.201-Eで承認<br>株式同様にリアルタイム売買可</div></div>
+  </div>
+
+  <!-- Creation ステップ -->
+  <div class="sec-head" style="margin-top:8px">
+    <div class="sec-eyebrow">Process Flow</div>
+    <h2 class="sec-title">Creation フロー — <strong>ステップ詳細</strong>（IBIT キャッシュ創設モデル）</h2>
+  </div>
+  <div class="steps-row">
+    <div class="step-item"><div class="step-num">01</div><div class="step-timing">T日 AM</div><div class="step-title">PCF公表</div><div class="step-body">BlackRockが翌日のCreation Unitに必要な現金額（Basket）をAPに通知。BTC参照価格に基づき算出。</div></div>
+    <div class="step-item"><div class="step-num">02</div><div class="step-timing">T日 午前</div><div class="step-title">AP 注文提出</div><div class="step-body">GoldmanらAPがBlackRockへ50,000株単位のCreation注文を提出。市場需給とNAV乖離を見て判断。</div></div>
+    <div class="step-item"><div class="step-num">03</div><div class="step-timing">T日 引け後</div><div class="step-title">現金送金</div><div class="step-body">APがBlackRock指定口座（BNY Mellon管理）へUSDを送金。T日NAVに基づき確定した金額。</div></div>
+    <div class="step-item"><div class="step-num">04</div><div class="step-timing">T日夜〜T+1</div><div class="step-title">BTC 購入</div><div class="step-body">BlackRockがCoinbase（スポット）またはOTC（Cumberland等）でBTCを購入。市場影響を最小化。</div></div>
+    <div class="step-item"><div class="step-num">05</div><div class="step-timing">T+1 AM</div><div class="step-title">BTC → Coinbase移転</div><div class="step-body">購入BTCをCoinbase Custodyのコールドウォレットへ移転。オンチェーン確認後に保管完了報告。</div></div>
+    <div class="step-item"><div class="step-num">06</div><div class="step-timing">T+1 午前</div><div class="step-title">ETFシェア発行</div><div class="step-body">BlackRockがDTCC/DTC経由でAP口座に50,000株のIBITシェアを発行。Book-Entry形式で振替。</div></div>
+    <div class="step-item"><div class="step-num">07</div><div class="step-timing">T+1 午後〜</div><div class="step-title">二次市場流通</div><div class="step-body">APがNYSE ArcaでIBITシェアを機関・個人投資家へ販売。MMが継続的にBid/Askを提示。</div></div>
+  </div>
+
+</div></section>
+</div>
+
+<!-- ══ PAGE 2: 業務フロー ══ -->
+<div id="page-flow" class="page-section">
+<section class="section white">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Operational Timeline</div>
+    <h2 class="sec-title">業務フロー — <strong>取引日(T日)から決済(T+1日)</strong></h2>
+    <p class="sec-desc">各関係者が取引日から翌営業日（T+1）にかけて行う業務を時系列で整理。関係者を絞り込んでご確認ください。</p>
+  </div>
+  <div class="tl-filter" id="tlFilter">
+    <button class="tl-filter-btn active" onclick="filterTl('all',this)">全て表示</button>
+    <button class="tl-filter-btn" onclick="filterTl('issuer',this)">発行会社</button>
+    <button class="tl-filter-btn" onclick="filterTl('ap',this)">AP</button>
+    <button class="tl-filter-btn" onclick="filterTl('custodian',this)">カストディアン</button>
+    <button class="tl-filter-btn" onclick="filterTl('broker',this)">証券会社</button>
+    <button class="tl-filter-btn" onclick="filterTl('dtcc',this)">DTCC</button>
+    <button class="tl-filter-btn" onclick="filterTl('admin',this)">管理会社</button>
+    <button class="tl-filter-btn" onclick="filterTl('mm',this)">マーケットメーカー</button>
+  </div>
+  <div class="tl-wrap">
+    <table class="tl-table">
+      <thead>
+        <tr>
+          <th>関係者</th>
+          <th>T日 早朝</th><th>T日 午前</th><th>T日 市場中</th><th>T日 引け後</th>
+          <th class="tplus">T+1 早朝</th><th class="tplus">T+1 午前</th><th class="tplus">T+1 午後</th>
+        </tr>
+      </thead>
+      <tbody id="tlBody"></tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:48px">
+    <div class="sec-eyebrow">T+1 Detail</div>
+    <h2 class="sec-title">T+1日 — <strong>各関係者の業務詳細</strong></h2>
+  </div>
+  <div class="t1-grid" id="t1Grid"></div>
+</div>
+</section>
+</div>
+
+<!-- ══ PAGE 3: 関係者詳細 ══ -->
+<div id="page-entities" class="page-section">
+<section class="section white">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Participants</div>
+    <h2 class="sec-title">関係者 <strong>詳細プロファイル</strong></h2>
+    <p class="sec-desc">暗号資産ETFエコシステムを構成する全関係者の役割・責務・実際の企業例を詳述します。</p>
+  </div>
+  <div class="entity-grid" id="entityGrid"></div>
+</div>
+</section>
+</div>
+
+</div><!-- /#main -->
+
+<!-- フッター -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <strong>CRYPTO ETF RESEARCH</strong>
+        暗号資産ETFのエコシステム・業務フロー・関係者の役割に関する調査レポート。サンプルデータを使用。
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>コンテンツ</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('eco');return false">エコシステム図</a></li>
+            <li><a href="#" onclick="showPage('flow');return false">業務フロー（T+1）</a></li>
+            <li><a href="#" onclick="showPage('entities');return false">関係者詳細</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>主要ETF</h4>
+          <ul>
+            <li><a href="#">BlackRock IBIT</a></li>
+            <li><a href="#">Fidelity FBTC</a></li>
+            <li><a href="#">Grayscale GBTC</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>制度・規制</h4>
+          <ul>
+            <li><a href="#">SEC 規制</a></li>
+            <li><a href="#">DTCC 決済</a></li>
+            <li><a href="#">T+1 ルール</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Crypto ETF Research. サンプルデータ使用。</div>
+      <div class="footer-disc">本資料は情報提供を目的として作成されており、投資勧誘を目的とするものではありません。記載内容の正確性・完全性を保証するものではなく、投資判断はご自身の責任においてお願いします。</div>
+    </div>
+  </div>
+</footer>
+
+<div id="tip"><div id="tip-title"></div><div id="tip-body"></div></div>
+
+<script>
+const C = { issuer:'#e67e22', ap:'#f39c12', custodian:'#26a69a', broker:'#5c6bc0', dtcc:'#00bcd4', admin:'#8e44ad', mm:'#c8102e' };
+const COL_LABELS = ['T日 早朝','T日 午前','T日 市場中','T日 引け後','T+1 早朝','T+1 午前','T+1 午後'];
+
+const TL_ROWS = [
+  { role:'issuer', label:'ETF発行会社', tasks:[
+    {col:0,tag:'開示',text:'PCF公表\n(Portfolio\nComposition File)'},
+    {col:1,tag:'受付',text:'Creation/Redemption\n注文受付開始'},
+    {col:2,tag:'執行',text:'AP注文確認\nBTC購入指示\n(Cash Create)'},
+    {col:3,tag:'確定',text:'NAV確定依頼\nSEC報告書\n作成開始'},
+    {col:4,tag:'T+1',text:'DTCCへ\n創設確認指示'},
+    {col:5,tag:'発行',text:'ETFシェア発行\nDTC経由で\nAP口座へ'},
+    {col:6,tag:'完了',text:'NAV公表\nファクトシート更新\n規制報告提出'},
+  ]},
+  { role:'ap', label:'AP（認定参加者）', tasks:[
+    {col:0,tag:'準備',text:'PCF確認\n市場需給分析'},
+    {col:1,tag:'申請',text:'Creation注文書\n(Basket)提出'},
+    {col:2,tag:'資金',text:'現金/BTC送金\n発行会社\n指定口座へ'},
+    {col:3,tag:'管理',text:'ヘッジポジション\n調整'},
+    {col:4,tag:'待機',text:'DTCC/DTC経由\n決済待ち'},
+    {col:5,tag:'受取',text:'ETFシェア受取\n(DTC口座着金)'},
+    {col:6,tag:'流通',text:'在庫管理\n二次市場供給\nヘッジ解消'},
+  ]},
+  { role:'custodian', label:'暗号資産カストディアン', tasks:[
+    {col:0,tag:'照合',text:'ウォレット残高\n日次照合'},
+    {col:1,tag:'準備',text:'入金アドレス\n提供・準備'},
+    {col:2,tag:'受入',text:'BTC受入\n(オンチェーン確認)\n通常6ブロック'},
+    {col:3,tag:'保管',text:'コールドウォレット\nへの移転・確定'},
+    {col:4,tag:'報告',text:'保管証明\n発行会社へ提出'},
+    {col:5,tag:'報告',text:'日次保管残高\n発行会社・\n信託銀行へ報告'},
+    {col:6,tag:'完了',text:'照合完了\nコールドストレージ\n最終確認'},
+  ]},
+  { role:'broker', label:'証券会社（ブローカー）', tasks:[
+    {col:0,tag:'受付',text:'取引注文受付\n(投資家から)'},
+    {col:1,tag:'発注',text:'取引所へ\n発注執行'},
+    {col:2,tag:'約定',text:'リアルタイム\n約定処理'},
+    {col:3,tag:'通知',text:'顧客への\n約定通知'},
+    {col:4,tag:'清算',text:'NSCC経由\nネッティング'},
+    {col:5,tag:'決済',text:'DTC経由\nETFシェア受渡'},
+    {col:6,tag:'完了',text:'顧客口座\n残高更新\n取引残高報告'},
+  ]},
+  { role:'dtcc', label:'DTCC（DTC/NSCC）', tasks:[
+    {col:0,tag:'受付',text:'取引報告受付\n(取引所・MM)'},
+    {col:1,tag:'清算',text:'日中ネッティング\nリスク管理'},
+    {col:2,tag:'処理',text:'市場取引\nリアルタイム処理'},
+    {col:3,tag:'確定',text:'当日取引\nネッティング確定'},
+    {col:4,tag:'開始',text:'T+1決済\n処理開始\n(NSCC CNS)'},
+    {col:5,tag:'振替',text:'ETFシェア振替\nDTC Book-Entry\n決済確定'},
+    {col:6,tag:'完了',text:'決済完了通知\n全参加者へ'},
+  ]},
+  { role:'admin', label:'ファンド管理会社', tasks:[
+    {col:0,tag:'取得',text:'BTC参照価格\n受信\n(CF Benchmarks)'},
+    {col:1,tag:'算出',text:'仮NAV\nリアルタイム算出'},
+    {col:2,tag:'配信',text:'iNAV配信\n(15秒毎)'},
+    {col:3,tag:'確定',text:'NAV確定\n(4PM ET基準)\n発行会社へ報告'},
+    {col:4,tag:'準備',text:'翌日PCF準備\n持分計算'},
+    {col:5,tag:'照合',text:'ファンド残高\n照合確認'},
+    {col:6,tag:'報告',text:'規制報告書作成\n(N-CEN等)\nファクトシート更新'},
+  ]},
+  { role:'mm', label:'マーケットメーカー', tasks:[
+    {col:0,tag:'準備',text:'ヘッジ確認\n在庫調整'},
+    {col:1,tag:'MM',text:'Bid/Ask提示\n流動性供給'},
+    {col:2,tag:'ARB',text:'NAV乖離監視\nアービトラージ'},
+    {col:3,tag:'管理',text:'ポジション管理\n引け前調整'},
+    {col:4,tag:'精算',text:'当日損益\n確定・精算'},
+    {col:5,tag:'決済',text:'ヘッジ\n決済確認'},
+    {col:6,tag:'翌日',text:'翌日戦略\nリセット'},
+  ]},
+];
+
+const ENTITIES = [
+  { name:'ETF発行会社（運用会社）', eng:'ETF Issuer / Sponsor', color:C.issuer,
+    examples:'BlackRock(IBIT), Fidelity(FBTC/FETH), Grayscale(GBTC), ARK(ARKB), Bitwise(BITB)',
+    resp:['ETF信託（Trust）の設立・管理','APとのCreation/Redemption契約締結','投資戦略策定・BTC調達の実行','日次NAV確定・投資家への開示','SECへの定期報告（N-CEN, 13F等）','信託報酬（Management Fee）の徴収'],
+    timing:'T日: PCF公表・注文受付　T+1日: シェア発行・NAV公表' },
+  { name:'認定参加者（AP）', eng:'Authorized Participant', color:C.ap,
+    examples:'Goldman Sachs, JPMorgan Chase, Bank of America, Jane Street, Virtu Financial',
+    resp:['Creation Unit単位（50,000株）でのETF創設・償還','現金またはBTCの発行会社への拠出','二次市場でのETFシェア在庫管理','NAV乖離を活用したアービトラージ','機関投資家の大口注文仲介','ヘッジポジション管理（BTC先物等）'],
+    timing:'T日: 注文提出・現金/BTC送金　T+1日: ETFシェア受取・二次市場配布' },
+  { name:'暗号資産カストディアン', eng:'Crypto Custodian', color:C.custodian,
+    examples:'Coinbase Custody（主要）, BitGo（Grayscale）, Anchorage Digital, Gemini Custody',
+    resp:['ETF保有BTCのコールドウォレット保管','発行会社指示に基づくBTC入出金処理','日次・リアルタイム残高報告','取引履歴の監査証跡（Proof of Reserve）','鍵管理（HSM・マルチシグ）','NY DFS等規制当局への遵守'],
+    timing:'T日: BTC受入・コールドウォレット移転　T+1日: 保管証明発行・残高報告' },
+  { name:'証券会社（ブローカー）', eng:'Broker-Dealer', color:C.broker,
+    examples:'Charles Schwab, Fidelity Brokerage, Merrill Lynch, Interactive Brokers',
+    resp:['投資家からのETF売買注文受付・執行','顧客証券口座の管理','取引所（NYSE Arca等）への発注処理','DTCC/NSCC経由の決済処理','マージン（信用取引）サービス提供','ETF情報・目論見書の提供'],
+    timing:'T日: 注文受付・約定　T+1日: DTCC経由決済・口座残高更新' },
+  { name:'DTCC / DTC / NSCC', eng:'Clearing & Settlement', color:C.dtcc,
+    examples:'Depository Trust & Clearing Corporation（DTCC）傘下のDTC（保管振替）とNSCC（清算ネッティング）',
+    resp:['ETFシェアの電子的保管振替（Book-Entry）','取引のネッティング（NSCC CNS）','T+1サイクルでの最終決済処理','カウンターパーティリスク管理','日次・イントラデイのリスク管理','DTC口座間でのETFシェア受渡し'],
+    timing:'T日: 取引受付・ネッティング　T+1日: 最終振替・決済完了通知' },
+  { name:'信託銀行（トラスティ）', eng:'Trustee / Fund Trustee', color:'#9c27b0',
+    examples:'BNY Mellon（iShares等多数）, State Street, Delaware Trust Company',
+    resp:['ETFの法的受託者（信託財産の名義保有）','残高報告・信託財産の監視','受益者（ETF投資家）利益の保護','信託契約に基づく義務履行の確認','重大事項の投資家への通知','発行会社に対する独立した監督機能'],
+    timing:'日次: NAV・残高報告受理　定期: 信託契約遵守確認・開示' },
+  { name:'ファンド管理会社', eng:'Fund Administrator / Calculation Agent', color:C.admin,
+    examples:'State Street Global Services, BNY Mellon Fund Administration, SS&C Technologies',
+    resp:['日次NAV（純資産価値）の算出・確定','CF Benchmarks等からBTC参照価格取得','イントラデイiNAV（15秒毎）配信','PCF（Portfolio Composition File）作成','持分計算・受益権管理','SEC報告書（N-CEN等）作成サポート'],
+    timing:'T日: iNAV算出（市場時間中）→ 4PM ET NAV確定　T+1日: 報告書作成' },
+  { name:'マーケットメーカー（MM）', eng:'Market Maker / Liquidity Provider', color:C.mm,
+    examples:'Citadel Securities, Virtu Financial, Jane Street, IMC, DRW Cumberland, Flow Traders',
+    resp:['取引所でのBid/Askスプレッド提示・流動性供給','NAV乖離（プレミアム/ディスカウント）のアービトラージ','ETFシェア在庫保有・リスクヘッジ（BTC先物等）','投資家売買注文への即時応答','APとの連携（Creation/Redemptionの実質的な実行）','スプレッドからの利益獲得'],
+    timing:'T日: 市場時間中継続的にBid/Ask提示　引け後: ポジションリスク管理' },
+  { name:'価格算出機関', eng:'Index Provider / Benchmark Admin', color:'#e67e22',
+    examples:'CF Benchmarks（Kraken傘下, CME CF Bitcoin Reference Rate）, CoinDesk Indices',
+    resp:['BTC/ETHの規制準拠ベンチマーク価格算出','CME CF Bitcoin Reference Rate（BRR）運営','複数取引所の出来高加重平均価格算出','価格データの発行会社・管理会社への提供','EUベンチマーク規制（BMR）対応'],
+    timing:'日次 4:00 PM ET: NAV算出用BRR確定　日中: リアルタイムPrice配信' },
+  { name:'規制機関', eng:'Regulatory Authorities', color:'#607d8b',
+    examples:'SEC（証券取引委員会）, CFTC（商品先物取引委員会）, FinCEN（金融犯罪執行ネットワーク）',
+    resp:['ETF承認（S-1申請審査・ルール変更承認）','投資会社法・証券取引所法に基づく監督','発行会社の定期報告確認（N-CEN, 8-K等）','市場操作・不正行為の監視','AML/KYC規制','カストディアン規制（NY DFS BitLicense等）'],
+    timing:'常時: 市場監視　定期: 報告書確認・検査' },
+  { name:'監査法人', eng:'External Auditor', color:'#455a64',
+    examples:'PricewaterhouseCoopers（IBIT等）, Deloitte, Grant Thornton, Cohen & Company',
+    resp:['ETFファンドの年次財務諸表監査','カストディアン保管BTC残高の実在性確認','Proof of Reserve確認','内部統制の評価（SOC 2 Type II等）','監査報告書の発行・SEC提出ファイルへの組込み'],
+    timing:'年次: 決算監査　四半期: 内部確認' },
+];
+
+let activeTlFilter = 'all';
+
+function renderTl() {
+  const tbody = document.getElementById('tlBody');
+  tbody.innerHTML = '';
+  const rows = activeTlFilter === 'all' ? TL_ROWS : TL_ROWS.filter(r => r.role === activeTlFilter);
+  rows.forEach(row => {
+    const c = C[row.role] || '#666';
+    const tr = document.createElement('tr');
+    const tdLabel = document.createElement('td');
+    tdLabel.style.borderLeftColor = c;
+    tdLabel.style.color = c;
+    tdLabel.textContent = row.label;
+    tr.appendChild(tdLabel);
+    for (let col = 0; col < 7; col++) {
+      const td = document.createElement('td');
+      if (col >= 4) td.className = 'tplus-col';
+      const task = row.tasks.find(t => t.col === col);
+      if (task) {
+        const pill = document.createElement('div');
+        pill.className = 'task-pill';
+        pill.style.background = c + '15';
+        pill.style.borderLeftColor = c;
+        pill.innerHTML = `<span style="font-size:9px;font-weight:700;color:${c};display:block;margin-bottom:2px">${task.tag}</span>${task.text.replace(/\n/g,'<br>')}`;
+        td.appendChild(pill);
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+function filterTl(role, btn) {
+  activeTlFilter = role;
+  document.querySelectorAll('.tl-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTl();
+}
+
+function renderT1Grid() {
+  const grid = document.getElementById('t1Grid');
+  grid.innerHTML = '';
+  TL_ROWS.forEach(row => {
+    const c = C[row.role] || '#666';
+    const t1 = row.tasks.filter(t => t.col >= 4);
+    const card = document.createElement('div');
+    card.className = 't1-card';
+    card.style.borderTopColor = c;
+    card.innerHTML = `
+      <div class="t1-card-head" style="border-top-color:${c}">
+        <span class="t1-card-name" style="color:${c}">${row.label}</span>
+        <span class="t1-badge" style="background:${c}18;color:${c}">T+1 業務</span>
+      </div>
+      <div>
+        ${t1.map(t=>`<div class="t1-task-row"><span class="t1-time">${COL_LABELS[t.col]}</span><span class="t1-task-text">${t.text.replace(/\n/g,'　')}</span></div>`).join('')}
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderEntityGrid() {
+  const grid = document.getElementById('entityGrid');
+  grid.innerHTML = '';
+  ENTITIES.forEach(e => {
+    const card = document.createElement('div');
+    card.className = 'entity-card';
+    card.innerHTML = `
+      <div class="ec-head" style="border-top-color:${e.color}">
+        <div class="ec-name">${e.name}</div>
+        <div class="ec-eng">${e.eng}</div>
+      </div>
+      <div class="ec-body">
+        <div class="ec-resp-title">主な責務・業務</div>
+        <ul class="ec-resp-list">${e.resp.map(r=>`<li>${r}</li>`).join('')}</ul>
+      </div>
+      <div class="ec-footer">
+        <strong>主な実例：</strong>${e.examples}<br>
+        <span style="display:block;margin-top:5px"><strong>タイミング：</strong>${e.timing}</span>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+const PAGE_IDS = ['eco','flow','entities'];
+function showPage(id) {
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.header-nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const idx = PAGE_IDS.indexOf(id);
+  const links = document.querySelectorAll('.header-nav a');
+  if (links[idx]) links[idx].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.header-nav a').forEach((a, i) => {
+  a.addEventListener('click', e => { e.preventDefault(); showPage(PAGE_IDS[i]); });
+});
+
+function showTip(e, title, body) {
+  const t = document.getElementById('tip');
+  document.getElementById('tip-title').textContent = title;
+  document.getElementById('tip-body').innerHTML = body.replace(/\n/g,'<br>');
+  t.style.opacity = '1';
+  moveTip(e);
+}
+function moveTip(e) {
+  const t = document.getElementById('tip');
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let x = e.clientX + 18, y = e.clientY + 12;
+  if (x + 300 > vw) x = e.clientX - 300;
+  if (y + 180 > vh) y = e.clientY - 160;
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function hideTip() { document.getElementById('tip').style.opacity = '0'; }
+document.querySelector('svg').addEventListener('mousemove', moveTip);
+
+renderTl(); renderT1Grid(); renderEntityGrid();
+</script>
+</body>
+</html>
